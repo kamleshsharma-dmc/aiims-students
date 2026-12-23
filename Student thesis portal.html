@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student thesis portal</title>
+<meta name="claude:search" content="Clickable prototype of a hospital student thesis management system. A resident signs in and takes a thesis from registration, topic and synopsis through ethics approval, data collection, chapters, plagiarism check, final submission, viva and certificate. Teal hospital look with a wayfinding floor line showing the ten steps. Also called a thesis tracker, dissertation portal or student dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071719);--soft:light-dark(#e6f4f2,#0f282b);--ink:light-dark(#0c2427,#e6f2f1);--mut:light-dark(#4a6265,#a3bbbc);--line:light-dark(#c3dad8,#28474a);--teal:light-dark(#00636a,#5fd0c8);--on:light-dark(#fff,#04191b);--band:light-dark(#00585f,#003c42);--hot:light-dark(#c8321f,#ff8a76);--hotbg:light-dark(#ffe6e1,#40201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}h1{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:700;text-wrap:balance}h2{font-size:21px;line-height:1.25;font-weight:600}h3{font-size:17px;font-weight:600}
+ul,ol{list-style:none}a{color:var(--teal)}[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:2px solid var(--teal);border-radius:8px;background:var(--teal);color:var(--on);font-weight:600;text-decoration:none}
+.btn.alt{background:none;color:var(--teal)}.btn:hover{filter:brightness(1.1)}
+.btn.sm{padding:4px 12px;font-size:15px}
+.mut{color:var(--mut)}.sm{font-size:14px}.err{color:var(--hot);font-size:14px;font-weight:500}
+.f{display:grid;gap:4px;align-content:start}.f label,.f .lb{font-weight:500}
+.f input:not([type=checkbox]),.f select,.f textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--bg)}
+.f textarea{min-height:104px;resize:vertical}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100%}
+#login .art{background:#bfe3df;overflow:hidden;position:relative}
+#login .art svg{position:absolute;inset:0;width:100%;height:100%}
+#login form{align-self:center;justify-self:center;width:min(400px,100%);padding:32px 20px;display:grid;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;line-height:1.2}
+.logo svg{flex:none;width:36px;height:36px}
+.pw{position:relative}.pw input{padding-right:76px!important}.pw button{position:absolute;right:4px;top:1px;height:44px;padding:0 12px;border:0;background:none;color:var(--teal);font-weight:600}
+.demo{background:var(--soft);border-radius:8px;padding:14px 16px;display:grid;gap:8px;justify-items:start}
+.link{border:0;background:none;color:var(--teal);font-weight:600;text-decoration:underline;padding:0;min-height:44px;text-align:start}
+@media(max-width:700px){#login{grid-template-columns:minmax(0,1fr);grid-template-rows:34vh auto}#login form{align-self:start}}
+</style>
+<main id="login">
+  <div class="art">
+    <svg viewBox="0 0 700 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hospital corridor with a coloured floor line leading to a pair of doors under a sign for synopsis, ethics and viva">
+      <path fill="#e9f6f4" d="M0 0h700L450 210H250z"/>
+      <path fill="#f8fdfc" d="M310 60h80l-12 60h-56zM326 150h48l-6 34h-36z"/>
+      <path fill="#a6d5d0" d="M0 0l250 210v260L0 800z"/><path fill="#cfebe8" d="M700 0L450 210v260l250 330z"/>
+      <path fill="#7dbcb7" d="M0 520l250-130v16L0 556z"/><path fill="#93ccc7" d="M700 520L450 390v16l250 150z"/>
+      <path fill="#dcefed" d="M0 800l250-330h200l250 330z"/>
+      <path fill="#d9efec" d="M250 210h200v260H250z"/>
+      <path fill="#00636a" d="M272 262h156v208H272z"/><path fill="#0b7d84" d="M280 270h67v200h-67zM353 270h67v200h-67z"/>
+      <path fill="#bdf0ea" d="M296 292h36v66h-36zM368 292h36v66h-36z"/><path fill="#e7fbf8" d="M296 330l36-38h-20l-16 17zM368 330l36-38h-20l-16 17z"/>
+      <path fill="#cfe9e6" d="M336 372h7v40h-7zM357 372h7v40h-7z"/>
+      <path fill="#ff6b57" d="M338 470h24c4 60-70 90-60 160 8 60 60 90 70 170H180c10-90 40-130 70-190 34-64 84-80 88-140z"/>
+      <path fill="#e2513e" d="M338 470h7c-4 62-60 84-88 146-28 60-54 100-58 184h-19c10-90 40-130 70-190 34-64 84-80 88-140z"/>
+      <path fill="#0b4a50" d="M214 0h5v92h-5zM481 0h5v92h-5z"/>
+      <rect x="150" y="90" width="400" height="112" rx="8" fill="#00474d"/>
+      <g fill="#fff" font-family="Hind,sans-serif" font-weight="600" font-size="25"><text x="214" y="130">Synopsis</text><text x="214" y="180">Ethics</text><text x="424" y="130">Thesis</text><text x="424" y="180">Viva</text></g>
+      <path d="M194 122h-24m9-9l-9 9 9 9M180 184v-24m-9 9l9-9 9 9M384 122h24m-9-9l9 9-9 9M396 184v-24m-9 9l9-9 9 9" fill="none" stroke="#ff8a76" stroke-width="5"/>
+      <path fill="#00585f" d="M56 330l74 36v170l-74 52z"/><path fill="#f8fdfc" d="M64 350l58 26v150l-58 40z"/><path d="M72 392l42 14M72 422l42 9M72 452l42 4M72 482l30-1" stroke="#7dbcb7" stroke-width="6"/><path fill="#ff6b57" d="M80 332l28 13v18l-28-13z"/>
+      <g><path fill="#5aa39e" d="M536 640l130 62-10 14-132-58z" opacity=".5"/><path fill="#00636a" d="M530 540l116 30v18l-116-24z"/><path fill="#0b7d84" d="M530 470l116 18v72l-116-24z"/><path stroke="#00474d" stroke-width="8" d="M536 560v82M640 584v104"/></g>
+    </svg>
+  </div>
+  <form id="lf" novalidate>
+    <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#00636a"/><path fill="#fff" d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z"/></svg><span>City Teaching Hospital<br><span class="mut sm">Academic section</span></span></div>
+    <h1>Student thesis portal</h1>
+    <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="name@hospital.example"><span class="err" id="e-email" role="alert"></span></div>
+    <div class="f"><label for="password">Password</label><div class="pw"><input id="password" type="password" autocomplete="current-password"><button type="button" id="show">Show</button></div><span class="err" id="e-pass" role="alert"></span></div>
+    <button class="btn">Sign in</button>
+    <div class="demo sm"><span>Prototype with sample data. Use only this demo login:<br><b>student@hospital.example</b> and <b>thesis123</b></span><button type="button" class="btn alt sm" id="fill">Fill demo login</button></div>
+    <button type="button" class="link" id="forgot">Forgot password?</button>
+    <p class="sm" id="fmsg" role="status"></p>
+  </form>
+</main>
+
+<style>
+#app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100%}
+#side{background:var(--soft);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+#side .logo{padding:0 8px 14px}#side h3{font-size:14px;color:var(--mut);padding:14px 10px 4px;font-weight:500}
+#side a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.2}
+#side a:hover{background:var(--bg)}#side a[aria-current]{background:var(--teal);color:var(--on);font-weight:600}
+.n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;border:2px solid currentColor;line-height:1}
+.n.done{background:var(--teal);color:var(--on);border-color:var(--teal)}a[aria-current] .n.done{background:var(--on);color:var(--teal)}
+.n.now{background:#ff6b57;border-color:#ff6b57;color:#2b0700}.n.locked{opacity:.6}
+#top{display:flex;align-items:center;gap:10px;padding:10px clamp(16px,3vw,36px);border-bottom:1px solid var(--line)}
+#top .who{margin-inline-start:auto;text-align:end;line-height:1.2;font-size:15px}
+.ib{position:relative;min-width:44px;height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);display:grid;place-items:center;padding:0 10px}
+.ib b{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:#ff6b57;color:#2b0700;font-size:13px;line-height:22px;padding:0 5px}
+#menu{display:none}.wrap{padding:clamp(20px,3vw,36px) clamp(16px,3vw,36px);max-width:1240px}
+@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}#menu{display:grid}#side{position:fixed;z-index:20;inset:0 auto 0 0;width:min(300px,86vw);transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 0 0 100vmax transparent}#side.on{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgb(0 20 22/.55)}}
+.band{background:var(--band);color:#fff;padding:clamp(22px,3vw,36px) clamp(16px,3vw,36px)}
+.band .in{max-width:1168px}.next{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.next>div{flex:1 1 320px;display:grid;gap:8px}.band .btn{background:#fff;color:#00474d;border-color:#fff}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:26px}
+.route li{grid-row:var(--r);grid-column:var(--c);position:relative}
+.route a{display:grid;justify-items:center;gap:6px;color:#fff;text-decoration:none;text-align:center;font-size:15px;line-height:1.2;font-weight:500;position:relative;z-index:1;padding-bottom:4px}
+.route i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--band);border:4px solid #5b9a9e;color:#d5ebea}
+.route .done i{background:#fff;border-color:#fff;color:#00585f}.route .now i{background:#ff6b57;border-color:#fff;color:#2b0700}
+.route small{font-size:13px;font-weight:400;color:#d5ebea}
+.route li::before{content:"";position:absolute;top:16px;height:10px;background:#3d8085;left:50%;width:100%}
+.route li:nth-child(n+6)::before{left:-50%}.route li:nth-child(10)::before{display:none}
+.route li:nth-child(5)::before{width:10px;left:calc(50% - 5px);height:calc(100% + 26px)}
+.route li:nth-child(5) a{background:linear-gradient(var(--band),var(--band)) 0 42px no-repeat}
+.route li.done::before{background:#ff6b57}
+@media(max-width:560px){.route{grid-template-columns:minmax(0,1fr);row-gap:8px}.route li{grid-row:auto;grid-column:1}.route a{grid-template-columns:42px minmax(0,1fr) auto;justify-items:start;align-items:center;text-align:start;gap:12px;padding:0}.route li:nth-child(5) a{background:none}.route li::before,.route li:nth-child(n)::before{left:16px;width:10px;top:21px;height:calc(100% + 8px)}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:28px;gap:16px;padding-bottom:22px}
+.figs b{display:block;font-size:32px;line-height:1.1;font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stk{display:grid;gap:18px}.stk.lg{gap:30px}.rows>li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.rows>li>div:first-child{flex:1 1 200px}.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:6px}
+.chip{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:6px;background:var(--soft);white-space:nowrap}
+.chip.done{background:var(--teal);color:var(--on)}.chip.revise,.chip.open{background:var(--hotbg);color:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid .w{grid-column:1/-1}@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.file{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1.5px dashed var(--mut);border-radius:8px;padding:10px 12px}.file input{position:absolute;opacity:0;width:1px!important;min-height:0!important;height:1px;padding:0!important}.file:focus-within{outline:3px solid var(--hot)}.file span{overflow-wrap:anywhere}
+.ck{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:8px}.ck input{flex:none;width:22px;height:22px;accent-color:var(--teal)}.ck label{font-weight:400}
+.note{background:var(--hotbg);border-radius:8px;padding:14px 16px}.info{background:var(--soft);border-radius:8px;padding:14px 16px}
+.rev{border:2px dashed var(--teal);border-radius:8px;padding:14px 16px;display:grid;gap:10px}
+dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 18px}dt,dd{padding:10px 0;border-top:1px solid var(--line)}dt{color:var(--mut)}dd{white-space:pre-line;overflow-wrap:anywhere}@media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}dt{padding-bottom:0}}
+.bar{height:16px;border-radius:4px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.mon{display:grid;grid-template-columns:64px minmax(0,1fr) 32px;gap:6px 10px;align-items:center}
+.msgs{display:grid;gap:12px;justify-items:start}.msgs li{max-width:85%;background:var(--soft);padding:10px 14px;border-radius:10px 10px 10px 2px;overflow-wrap:anywhere}.msgs .me{justify-self:end;background:var(--teal);color:var(--on);border-radius:10px 10px 2px 10px}.msgs small{display:block;font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal div{min-height:58px;padding:4px 6px;background:var(--soft);border-radius:4px;font-size:14px}.cal .h{min-height:0;background:none;color:var(--mut)}.cal .ev{background:var(--hotbg);color:var(--hot);font-weight:700}.cal .today{outline:2px solid var(--teal)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs [aria-pressed=true]{background:var(--teal);color:var(--on)}
+.cert{border:10px solid var(--teal);padding:clamp(20px,5vw,48px);text-align:center;display:grid;gap:14px;justify-items:center}.cert h2{font-size:clamp(24px,4vw,34px)}
+dialog{width:min(560px,calc(100vw - 32px));max-height:86vh;border:0;border-radius:12px;padding:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgb(0 20 22/.6)}
+#toast{position:fixed;z-index:40;left:50%;bottom:24px;transform:translateX(-50%);background:#06292c;color:#fff;border-radius:8px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 0 0 1px #5b9a9e}#toast:empty{display:none}
+</style>
+<div id="app" hidden>
+  <nav id="side" aria-label="Main"></nav>
+  <div>
+    <header id="top"><button class="ib" id="menu" aria-label="Open menu"><svg width="20" height="16" stroke="currentColor" stroke-width="2.5"><path d="M0 2h20M0 8h20M0 14h20"/></svg></button><button class="ib" id="bell" aria-label="Notifications"></button><div class="who" id="who"></div><button class="ib" id="out">Sign out</button></header>
+    <main id="view" tabindex="-1" style="outline:0"></main>
+  </div>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='thesis-proto-1';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0'),toIso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return toIso(d)};
+const loc=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>s?loc(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+const until=s=>Math.round((loc(s)-loc(day(0)))/864e5);
+const dueTxt=s=>{const n=until(s);return n<0?`${-n} days overdue`:n===0?'due today':`due in ${n} day${n===1?'':'s'}`};
+
+/* ---------- The ten steps. Field: [id, label, type, options or hint, optional] ---------- */
+const GUIDES=['Dr. Meera Nair, Professor','Dr. Sameer Khan, Additional Professor','Dr. Kavita Joshi, Associate Professor','Dr. Rohan Das, Associate Professor'];
+const ST=[
+{id:'registration',name:'Registration and guide',by:'Head of Department',need:[],act:'Register your thesis and choose a guide',help:['Choose a guide from your own department.','A co-guide can come from another department.'],
+ f:[['course','Course','select',['MD General Medicine','MS General Surgery','MD Paediatrics','MSc Nursing','DM Cardiology']],['batch','Batch','select',['2024 to 2027','2025 to 2028','2026 to 2029']],['guide','Guide','select',GUIDES],['coguide','Co-guide','select',GUIDES,1],['area','Area of interest','area','Two or three lines on what you want to study'],['bond','Admission letter','file']]},
+{id:'topic',name:'Topic proposal',by:'Guide and Head of Department',need:['registration'],act:'Propose your thesis topic',help:['Name the population, the exposure and the outcome in the title.','Check the documents of past theses for repeats.'],
+ f:[['title','Proposed title','area'],['alt','Alternate title','area','',1],['design','Study design','select',['Prospective observational','Retrospective record review','Cross-sectional','Case-control','Randomised controlled trial']],['why','Why this study is needed','area']]},
+{id:'synopsis',name:'Synopsis',by:'Scientific Review Committee',need:['topic'],act:'Submit your synopsis',help:['Get the guide to sign the synopsis before you submit it.','Show the sample size calculation with its reference.'],
+ f:[['aim','Aim','area'],['obj','Objectives','area','One on each line'],['method','Methods in brief','area'],['sample','Sample size','number'],['months','Study duration in months','number'],['synfile','Signed synopsis','file']]},
+{id:'ethics',name:'Ethics clearance',by:'Institutional Ethics Committee',need:['synopsis'],act:'Apply for ethics approval',help:['No participant can be enrolled before approval.','Attach consent forms in English and the local language.','Clinical trials also need registration before the first enrolment.'],
+ f:[['risk','Risk to participants','select',['Less than minimal','Minimal','More than minimal']],['trial','Is this a clinical trial?','select',['No','Yes']],['ctri','Trial registration number','text','Only for a clinical trial',1],['pis','Participant information sheet','file'],['icf','Informed consent form','file'],['crf','Case record form','file'],['conf','I will keep participant identity confidential','check']]},
+{id:'data',name:'Data collection',by:'Guide',need:['ethics'],act:'Enrol participants and record data',help:['Use study IDs only. Never enter a patient name or hospital number.','Report any adverse event to the Ethics Committee.']},
+{id:'writing',name:'Thesis chapters',by:'Guide',need:['ethics'],act:'Write and upload your chapters',help:['You can write during data collection.','Upload each chapter separately. The guide reviews each one.']},
+{id:'plagiarism',name:'Plagiarism check',by:'Central Library',need:['data','writing'],act:'Send the full draft for a plagiarism check',help:['Merge all chapters into one file.','Leave out the reference list and annexures.','This sample uses a 10% limit.'],
+ f:[['draft','Full thesis draft','file'],['words','Word count','number'],['own','This is my own work and sources are cited','check']]},
+{id:'submission',name:'Final submission',by:'Academic section',need:['plagiarism'],act:'Submit the final thesis',help:['The title must match the approved synopsis.','Keep the signed originals until the viva.'],
+ f:[['final','Final thesis','file'],['gcert','Guide certificate','file'],['decl','Signed declaration','file'],['dues','Library no-dues slip','file'],['abs','Abstract','area'],['keys','Keywords','text','Separate with commas'],['ok','The title and content match the approved protocol','check']]},
+{id:'viva',name:'Evaluation and viva',by:'Examiner panel',need:['submission'],act:'Prepare for your viva',help:['Plan a 15 minute talk and leave time for questions.','Bring one printed copy and the ethics approval letter.'],
+ f:[['ppt','Viva presentation','file'],['mode','Presentation needs','select',['Projector only','Projector and audio','Online link for an external examiner']],['come','I confirm I will attend on this date','check']]},
+{id:'result',name:'Result and certificate',by:'Academic section',need:['viva'],act:'Upload the corrected copy to finish',help:['Include the corrections the examiners asked for.','The final copy goes to the library repository.'],
+ f:[['corr','Corrected thesis','file'],['cname','Name for the certificate','text'],['repo','Repository access','select',['Open to everyone','Hospital network only','Closed for 12 months']],['pub','Publication or conference, if any','text','',1]]}];
+const by=id=>ST.find(s=>s.id===id),LAB={locked:'Locked',open:'Your turn',review:'In review',revise:'Changes needed',done:'Approved',draft:'Not started'};
+const CH=['Introduction','Review of literature','Aims and objectives','Materials and methods','Results','Discussion','Summary and conclusion'];
+const REV={registration:'Choose a guide who has a free slot this year.',topic:'Narrow the topic to one clear primary outcome.',synopsis:'Add the reference for the sample size calculation.',ethics:'Attach the consent form in the local language as well.',data:'Twelve case record forms have missing outcome values. Complete them.',plagiarism:'Similarity is 17%. Reword the review of literature and check again.',submission:'The guide certificate has no date. Upload a signed and dated copy.',viva:'The panel asks for a revised presentation and a repeat viva.',result:'Correction 3 is still missing from the discussion.'};
+
+/* ---------- State ---------- */
+function fresh(){const o={in:false,f:{},files:{},st:{},due:{},cases:[],ch:CH.map(()=>({s:'draft',v:0,note:''})),meet:[],rep:[0,1,2,3].map(i=>({n:i+1,due:day(170+i*180),s:'draft',t:''})),msg:{guide:[],office:[{t:'Welcome. Start with registration and choose a guide.',d:day(0)}]},log:[],note:[{t:'Your thesis file is open. Start with registration.',d:day(0),to:'registration'}],unread:1,vivaDate:'',score:null,name:'Dr. Ananya Rao',phone:'555 0142',mail:'student@hospital.example'};
+ ST.forEach((s,i)=>{o.st[s.id]={s:i?'locked':'open',d:'',note:''};o.due[s.id]=day([14,40,80,120,480,560,600,630,670,700][i])});return o}
+function mid(){const o=fresh();Object.assign(o.f,{course:'MD General Medicine',batch:'2025 to 2028',guide:GUIDES[0],coguide:GUIDES[1],area:'Early markers of outcome in adults admitted with sepsis.',title:'Early lactate clearance as a predictor of outcome in adults with sepsis: a prospective observational study',alt:'Serial lactate and hospital stay in adults with sepsis',design:'Prospective observational',why:'Repeat lactate is easy to measure at the bedside. Local data on its value in our patients is limited.',aim:'To study whether lactate clearance at 6 hours predicts outcome in adults with sepsis.',obj:'Measure lactate at admission and at 6 hours\nCompare clearance between survivors and non-survivors\nRelate clearance to length of stay',method:'Consecutive eligible adults, consent, serial lactate, follow-up to discharge.',sample:'120',months:'18',risk:'Minimal',trial:'No',conf:true,cname:o.name});
+ const F=(k,n,s,d)=>o.files[k]={n,s,d};F('bond','admission-letter.pdf','310 KB',day(-330));F('synfile','synopsis-signed.pdf','1.8 MB',day(-262));F('pis','participant-information-sheet.pdf','420 KB',day(-222));F('icf','consent-form-two-languages.pdf','510 KB',day(-222));F('crf','case-record-form.pdf','280 KB',day(-222));
+ [['registration',-322],['topic',-290],['synopsis',-240],['ethics',-196]].forEach(([k,d])=>{o.st[k]={s:'done',d:day(d),note:''};o.log.unshift({t:by(k).name+' approved',d:day(d)})});
+ o.st.data.s=o.st.writing.s='open';Object.assign(o.due,{data:day(74),writing:day(110),plagiarism:day(135),submission:day(160),viva:day(205),result:day(230)});
+ for(let i=0;i<78;i++)o.cases.push({id:'LC-'+String(i+1).padStart(3,'0'),d:day(-Math.round(180-i*2.28)),w:['Emergency','ICU','Medicine ward'][(i*7+(i>>2))%3]});
+ o.ch=[['done',2,''],['done',3,''],['done',1,''],['revise',2,'Explain how you handled patients who left before the 6 hour sample.'],['draft',0,''],['draft',0,''],['draft',0,'']].map(([s,v,note],i)=>({s,v,note,n:v?`chapter-${i+1}-v${v}.docx`:'',d:v?day(-60+i*12):''}));
+ o.meet=[{d:day(5),t:'15:30',m:'In person',a:'Changes to materials and methods',s:'Confirmed'},{d:day(-16),t:'16:00',m:'In person',a:'Enrolment so far',s:'Held',n:'Enrolment is on track. Send the methods chapter again.'},{d:day(-47),t:'15:00',m:'Video call',a:'Review of literature',s:'Held',n:'Add three recent studies.'}];
+ o.rep=[{n:1,due:day(-160),s:'done',t:'Ethics approval received and enrolment started.'},{n:2,due:day(9),s:'draft',t:''},{n:3,due:day(190),s:'draft',t:''},{n:4,due:day(370),s:'draft',t:''}];
+ o.msg={guide:[{t:'I have read the methods chapter. Please see my comment and upload it again.',d:day(-3)},{t:'Thank you, ma’am. I will send it before we meet.',d:day(-3),me:1}],office:[{t:'Progress report 2 is due soon. Please submit it on time.',d:day(-1)}]};
+ o.log.unshift({t:'Materials and methods returned with a comment',d:day(-3)});
+ o.note=[{t:'Progress report 2 is due soon',d:day(-1),to:'reports'},{t:'Guide asked for changes in Materials and methods',d:day(-3),to:'writing'},{t:'Meeting with your guide confirmed',d:day(-4),to:'meetings'}];o.unread=2;return o}
+let S,chat='guide',cal=0,errs={},qd='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const push=(t,to)=>{S.log.unshift({t,d:day(0)});S.note.unshift({t,d:day(0),to});S.unread++};
+const unlock=()=>ST.forEach(s=>{const x=S.st[s.id];if(x.s==='locked'&&s.need.every(n=>S.st[n].s==='done')){x.s='open';if(s.id==='viva')S.vivaDate=day(21)}});
+const target=()=>Math.max(1,parseInt(S.f.sample)||120);
+const nowStep=()=>ST.find(s=>['revise','open'].includes(S.st[s.id].s))||ST.find(s=>S.st[s.id].s==='review');
+const chip=(s,t)=>`<span class="chip ${s}">${esc(t||LAB[s])}</span>`;
+let tt;const toast=t=>{$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
+
+/* ---------- Form pieces ---------- */
+function field([id,label,type,x,opt]){const v=S.f[id]??'',e=errs[id]?`<span class="err" id="er-${id}">${esc(errs[id])}</span>`:'',lab=`<label for="${id}">${esc(label)}${opt?' <span class="mut">(optional)</span>':''}</label>`,a=`id="${id}" data-k="${id}"${errs[id]?` aria-invalid="true" aria-describedby="er-${id}"`:''}`,hint=typeof x==='string'&&x?`<span class="mut sm">${esc(x)}</span>`:'';
+ if(type==='check')return`<div class="f w"><div class="ck"><input type="checkbox" ${a} ${v?'checked':''}><label for="${id}">${esc(label)}</label></div>${e}</div>`;
+ if(type==='file'){const f=S.files[id];return`<div class="f"><span class="lb">${esc(label)}${opt?' <span class="mut">(optional)</span>':''}</span><div class="file"><input type="file" id="${id}" data-file="${id}" aria-label="${esc(label)}" accept=".pdf,.doc,.docx,.ppt,.pptx"><label class="btn alt sm" for="${id}">${f?'Replace':'Choose file'}</label><span class="sm">${f?esc(f.n)+', '+esc(f.s):'PDF, Word or PowerPoint'}</span></div>${e}</div>`}
+ if(type==='select')return`<div class="f">${lab}<select ${a}><option value="">Select</option>${x.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>${e}</div>`;
+ if(type==='area')return`<div class="f w">${lab}${hint}<textarea ${a}>${esc(v)}</textarea>${e}</div>`;
+ return`<div class="f">${lab}<input type="${type}" ${type==='number'?'min="1"':''} ${a} value="${esc(v)}">${hint}${e}</div>`}
+function check(fs){errs={};fs.forEach(([id,label,type,,opt])=>{if(opt)return;const v=type==='file'?S.files[id]:S.f[id];if(type==='number'?!(Number(v)>0):type==='check'?!v:type==='file'?!v:!String(v??'').trim())errs[id]=type==='file'?'Choose a file':type==='check'?'Tick this to continue':type==='select'?'Choose an option':'Fill in this field'});return!Object.keys(errs).length}
+const summary=fs=>`<dl>${fs.map(([id,l,t])=>{const v=t==='file'?S.files[id]?.n:t==='check'?(S.f[id]?'Yes':'No'):S.f[id];return v?`<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`:''}).join('')}</dl>`;
+const demo=(id,ok='Approve',no='Ask for changes')=>`<div class="rev"><div><h3>Reviewer’s side, for the demo</h3><p class="sm mut">In the real system ${esc(by(id.split(':')[0])?.by||'the guide')} does this from another login.</p></div><div class="acts"><button class="btn sm" data-a="yes" data-v="${id}">${ok}</button><button class="btn alt sm" data-a="no" data-v="${id}">${no}</button></div></div>`;
+
+/* ---------- Pages ---------- */
+const V={};
+V.dashboard=()=>{const n=nowStep(),done=ST.filter(s=>S.st[s.id].s==='done').length,due=n&&S.due[n.id],held=S.meet.filter(m=>m.s==='Held').length,chd=S.ch.filter(c=>c.s==='done').length;
+ const head=!n?'Your thesis is complete':S.st[n.id].s==='review'?`${n.name} is with the ${n.by}`:S.st[n.id].s==='revise'?`Make changes to: ${n.name}`:n.act;
+ const todo=[];ST.forEach(s=>{const x=S.st[s.id].s;if(['open','revise'].includes(x))todo.push({t:x==='revise'?'Make changes: '+s.name:s.act,d:S.due[s.id],to:s.id})});S.ch.forEach((c,i)=>{if(c.s==='revise')todo.push({t:'Revise chapter: '+CH[i],d:day(7),to:'writing'})});S.rep.forEach(r=>{if(r.s==='draft'&&until(r.due)<45)todo.push({t:'Submit progress report '+r.n,d:r.due,to:'reports'})});S.meet.forEach(m=>{if(m.s==='Confirmed'&&until(m.d)>=0)todo.push({t:'Guide meeting, '+m.t,d:m.d,to:'meetings'})});todo.sort((a,b)=>a.d<b.d?-1:1);
+ return`<section class="band"><div class="in"><div class="next"><div><p>${esc(S.name)}, ${done} of 10 steps approved</p><h1>${esc(head)}</h1><p>${n?(S.st[n.id].s==='review'?'Nothing for you to do on this step now.':`${fmt(due)}, ${dueTxt(due)}`):'The certificate is ready to view.'}</p></div><a class="btn" href="#${n?n.id:'result'}">${n?'Open this step':'View certificate'}</a></div>
+ <ol class="route">${ST.map((s,i)=>{const x=S.st[s.id].s;return`<li class="${x==='done'?'done':x==='locked'?'':'now'}" style="--r:${i<5?1:2};--c:${i<5?i+1:10-i}"><a href="#${s.id}"><i>${x==='done'?'✓':i+1}</i><span>${esc(s.name)}</span><small>${LAB[x]}</small></a></li>`}).join('')}</ol></div></section>
+ <div class="wrap"><div class="figs"><div><b>${S.st.submission.s==='done'?'Done':Math.max(0,until(S.due.submission))}</b>${S.st.submission.s==='done'?'final submission':'days to final submission'}</div><div><b>${S.cases.length} of ${target()}</b>participants enrolled</div><div><b>${chd} of 7</b>chapters approved</div><div><b>${held}</b>guide meetings held</div></div>
+ <div class="cols"><section class="stk"><h2>To do</h2>${todo.length?`<ul class="rows">${todo.map(t=>`<li><div><b>${esc(t.t)}</b><br><span class="${until(t.d)<=10?'err':'mut sm'}">${fmt(t.d)}, ${until(t.d)<0?dueTxt(t.d):until(t.d)===0?'today':'in '+until(t.d)+' days'}</span></div><a class="btn alt sm" href="#${t.to}">Open</a></li>`).join('')}</ul>`:'<p class="mut">Nothing is waiting for you.</p>'}</section>
+ <section class="stk lg"><div class="stk"><h2>Approved title</h2><p>${esc(S.st.topic.s==='done'?S.f.title:'No approved title yet')}</p><p class="mut sm">Guide: ${esc(S.st.registration.s==='done'?S.f.guide:'not assigned')}</p></div><div class="stk"><h2>Recent activity</h2><ul class="rows">${S.log.slice(0,5).map(l=>`<li><div>${esc(l.t)}<br><span class="mut sm">${fmt(l.d)}</span></div></li>`).join('')||'<li class="mut">No activity yet</li>'}</ul></div></section></div><p class="mut sm" style="margin-top:28px">All names, numbers and dates are sample data.</p></div>`};
+
+function stage(s){const x=S.st[s.id],i=ST.indexOf(s),ed=['open','revise'].includes(x.s);let b='';
+ if(x.s==='locked')b=`<div class="info"><h3>This step is locked</h3><p>It opens after approval of: ${s.need.filter(n=>S.st[n].s!=='done').map(n=>`<a href="#${n}">${esc(by(n).name)}</a>`).join(', ')}.</p></div>${s.f?`<div class="stk"><h2>What you will need</h2><ul class="rows">${s.f.map(f=>`<li>${esc(f[1])}</li>`).join('')}</ul></div>`:''}`;
+ else{
+ if(x.s==='revise')b+=`<div class="note"><h3>Changes asked by the ${esc(s.by)}</h3><p>${esc(x.note)}</p></div>`;
+ if(x.s==='review')b+=`<div class="info"><h3>Submitted on ${fmt(x.d)}</h3><p>The ${esc(s.by)} will review it. You will get a notification.</p></div>`+demo(s.id,s.id==='viva'?'Mark viva as passed':'Approve',s.id==='viva'?'Ask for a repeat viva':'Ask for changes');
+ b+=extra(s,x);
+ if(s.f)b+=ed?`<form class="stk" data-form="${s.id}" novalidate><div class="grid">${s.f.map(field).join('')}</div><div class="acts"><button class="btn">${x.s==='revise'?'Submit again':'Submit for approval'}</button><button type="button" class="btn alt" data-a="draft">Save draft</button></div></form>`:`<section class="stk"><h2>What you submitted</h2>${summary(s.f)}</section>`}
+ return`<div class="wrap stk lg"><div><div class="hd"><h1>${esc(s.name)}</h1>${chip(x.s)}</div><p class="mut">Step ${i+1} of 10, ${x.s==='done'?'approved':'reviewed'} by the ${esc(s.by)}${x.s==='done'?` on ${fmt(x.d)}`:`. ${fmt(S.due[s.id])}, ${dueTxt(S.due[s.id])}`}</p></div><div class="cols"><div class="stk lg">${b}</div><aside class="stk"><h2>Good to know</h2><ul class="rows">${s.help.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><a href="#messages">Ask your guide a question</a>${ST[i+1]?`<a href="#${ST[i+1].id}">Next step: ${esc(ST[i+1].name)}</a>`:''}</aside></div></div>`}
+function extra(s,x){
+ if(s.id==='ethics'&&x.s==='done')return`<div class="info"><h3>Approval number IEC/SAMPLE/118</h3><p>Valid for the study period. The letter is in <a href="#documents">Documents</a>.</p></div>`;
+ if(s.id==='plagiarism'&&S.score!=null)return`<section class="stk"><h2>Similarity ${S.score}%, ${S.score<=10?'within':'above'} the 10% limit</h2><div class="mon" style="grid-template-columns:150px minmax(0,1fr) 44px">${(S.score<=10?[['Journal articles',4],['Websites',3],['Student theses',1]]:[['Journal articles',9],['Websites',5],['Student theses',3]]).map(([l,v])=>`<span>${l}</span><div class="bar"><i style="width:${v*10}%"></i></div><span>${v}%</span>`).join('')}</div></section>`;
+ if(s.id==='viva')return`<section class="stk"><h2>${x.s==='done'?'Viva passed':`Viva on ${fmt(S.vivaDate)} at 11:00`}</h2><dl><dt>Place</dt><dd>Seminar room 2, Academic block</dd><dt>Internal examiner</dt><dd>Report received, recommended for viva</dd><dt>External examiner</dt><dd>Report received, minor corrections</dd></dl></section>`;
+ if(s.id==='result'&&x.s==='done')return`<section class="cert"><p>City Teaching Hospital, Academic section</p><h2>Certificate of thesis completion</h2><p>This certifies that</p><p style="font-size:26px;font-weight:700">${esc(S.f.cname)}</p><p>${esc(S.f.course)}, batch ${esc(S.f.batch)}</p><p>completed the thesis titled<br><b>${esc(S.f.title)}</b></p><p>Guide: ${esc(S.f.guide)}<br>${fmt(x.d)}</p><p class="chip">Sample certificate, not valid</p></section>`;
+ if(s.id==='data')return dataBody(x);if(s.id==='writing')return chBody();return''}
+function dataBody(x){const T=target(),n=S.cases.length,ed=['open','revise'].includes(x.s),m={};S.cases.forEach(c=>{const k=c.d.slice(0,7);m[k]=(m[k]||0)+1});const mx=Math.max(1,...Object.values(m));
+ return`<section class="stk"><h2>${n} of ${T} participants enrolled</h2><div class="bar"><i style="width:${Math.min(100,n/T*100)}%"></i></div><div class="mon">${Object.keys(m).sort().slice(-8).map(k=>`<span>${loc(k+'-01').toLocaleDateString('en-IN',{month:'short',year:'2-digit'})}</span><div class="bar"><i style="width:${m[k]/mx*100}%"></i></div><span>${m[k]}</span>`).join('')}</div></section>
+ ${ed?(n<T?`<form class="stk" data-form="case" novalidate><h2>Add a participant</h2><div class="grid"><div class="f"><span class="lb">Study ID</span><p style="padding:9px 0">${nextId()}</p></div>${field(['cdate','Enrolment date','date'])}${field(['cward','Enrolled from','select',['Emergency','ICU','Medicine ward']])}${field(['ccons','Written consent taken','check'])}</div><div class="acts"><button class="btn">Add participant</button><button type="button" class="btn alt" data-a="fillcases">Demo: fill to ${T}</button></div></form>`:`<div class="info stk"><p>The sample size is complete. Send the data to your guide for sign-off.</p><div><button class="btn" data-a="senddata">Send for sign-off</button></div></div>`):''}
+ <section class="stk"><h2>Latest entries</h2><ul class="rows">${S.cases.slice(-8).reverse().map(c=>`<li><div><b>${esc(c.id)}</b><br><span class="mut sm">${fmt(c.d)}, ${esc(c.w)}</span></div>${ed?`<button class="btn alt sm" data-a="delcase" data-v="${esc(c.id)}" aria-label="Remove ${esc(c.id)}">Remove</button>`:''}</li>`).join('')||'<li class="mut">No participants yet</li>'}</ul></section>`}
+const nextId=()=>'LC-'+String(1+S.cases.reduce((a,c)=>Math.max(a,parseInt(c.id.slice(3))||0),0)).padStart(3,'0');
+const chBody=()=>`<section class="stk"><h2>${S.ch.filter(c=>c.s==='done').length} of 7 chapters approved</h2><ul class="rows">${S.ch.map((c,i)=>`<li><div><b>${i+1}. ${CH[i]}</b> ${chip(c.s,c.s==='draft'?'Not uploaded':'')}${c.n?`<br><span class="mut sm">${esc(c.n)}, version ${c.v}, ${fmt(c.d)}</span>`:''}${c.s==='revise'?`<p class="err">${esc(c.note)}</p>`:''}</div>${['draft','revise'].includes(c.s)?`<div class="file" style="border:0;padding:0;position:relative"><input type="file" id="ch${i}" data-ch="${i}" accept=".pdf,.doc,.docx" aria-label="Upload ${CH[i]}"><label class="btn alt sm" for="ch${i}">${c.v?'Upload new version':'Upload'}</label><button class="link sm" data-a="chdemo" data-v="${i}">Use sample file</button></div>`:c.s==='review'?`<div style="flex:1 1 100%">${demo('writing:'+i)}</div>`:''}</li>`).join('')}</ul></section>`;
+
+const page=(t,sub,b)=>`<div class="wrap stk lg"><div><h1>${t}</h1><p class="mut" style="margin-top:6px">${sub}</p></div>${b}</div>`;
+V.meetings=()=>page('Guide meetings','Ask for a meeting and keep a record of what was decided.',`<div class="cols"><section class="stk"><h2>All meetings</h2><ul class="rows">${[...S.meet].sort((a,b)=>a.d<b.d?1:-1).map(m=>{const i=S.meet.indexOf(m);return`<li><div><b>${fmt(m.d)}, ${esc(m.t)}</b> ${chip(m.s==='Held'?'done':'review',m.s)}<br>${esc(m.a)}<br><span class="mut sm">${esc(m.m)}${m.n?'. Guide’s note: '+esc(m.n):''}</span></div>${m.s==='Requested'?`<button class="btn alt sm" data-a="mok" data-v="${i}">Demo: confirm as guide</button>`:m.s==='Confirmed'?`<button class="btn alt sm" data-a="mheld" data-v="${i}">Mark as held</button>`:''}</li>`}).join('')||'<li class="mut">No meetings yet. Ask for the first one.</li>'}</ul></section><form class="stk" data-form="meet" novalidate><h2>Ask for a meeting</h2>${MF.map(field).join('')}<div><button class="btn">Send request</button></div></form></div>`);
+const MF=[['mdate','Date','date'],['mtime','Time','time'],['mmode','Mode','select',['In person','Video call']],['magenda','What do you want to discuss?','area']];
+V.reports=()=>{const r=S.rep.find(r=>r.s!=='done'),open=S.st.ethics.s==='done';return page('Progress reports','One report every six months, reviewed by your guide.',`<div class="cols"><div class="stk lg">${!open?'<div class="info">Reports start after ethics approval.</div>':!r?'<div class="info">All reports are approved.</div>':r.s==='review'?`<div class="info">Report ${r.n} is with your guide.</div>${demo('rep:'+r.n)}`:`<form class="stk" data-form="rep" novalidate><h2>Report ${r.n}, ${dueTxt(r.due)}</h2>${r.note?`<div class="note">${esc(r.note)}</div>`:''}<p>Participants enrolled so far: <b>${S.cases.length} of ${target()}</b></p>${RF.map(field).join('')}<div class="acts"><button class="btn">Submit report</button><button type="button" class="btn alt" data-a="draft">Save draft</button></div></form>`}</div><section class="stk"><h2>Schedule</h2><ul class="rows">${S.rep.map(r=>`<li><div><b>Report ${r.n}</b><br><span class="mut sm">${fmt(r.due)}</span>${r.s==='done'?`<br><span class="sm">${esc(r.t)}</span>`:''}</div>${chip(r.s)}</li>`).join('')}</ul></section></div>`)};
+const RF=[['rdone','Work done in this period','area'],['rprob','Problems faced','area','',1],['rplan','Plan for the next six months','area']];
+const LET={topic:['Topic approval letter','The proposed thesis title has been approved.'],synopsis:['Synopsis approval letter','The Scientific Review Committee has approved the synopsis.'],ethics:['Ethics approval letter','The Institutional Ethics Committee has approved the study. Approval number IEC/SAMPLE/118.'],plagiarism:['Similarity report','The similarity of the draft is within the 10% limit.'],submission:['Submission receipt','The final thesis has been received by the Academic section.'],viva:['Viva result','The candidate has passed the viva voce.'],result:['Completion certificate','The thesis is complete. The certificate is on the last step.']};
+function docs(){const a=[];ST.forEach(s=>{(s.f||[]).forEach(f=>{if(f[2]==='file'&&S.files[f[0]])a.push({t:f[1],n:S.files[f[0]].n,d:S.files[f[0]].d,k:'My upload',s:s.name})});if(LET[s.id]&&S.st[s.id].s==='done')a.push({t:LET[s.id][0],n:'Issued by the '+s.by,d:S.st[s.id].d,k:'Official letter',s:s.name,b:LET[s.id][1]})});S.ch.forEach((c,i)=>{if(c.v)a.push({t:'Chapter: '+CH[i],n:c.n,d:c.d,k:'My upload',s:'Thesis chapters'})});return a.sort((x,y)=>x.d<y.d?1:-1)}
+const docRows=()=>{const a=docs(),q=qd.toLowerCase();return a.map((d,i)=>(d.t+d.n+d.s+d.k).toLowerCase().includes(q)?`<li><div><b>${esc(d.t)}</b><br><span class="mut sm">${esc(d.n)}, ${fmt(d.d)}</span></div>${chip(d.b?'done':'review',d.k)}<button class="btn alt sm" data-a="doc" data-v="${i}" aria-label="View ${esc(d.t)}">View</button></li>`:'').join('')||'<li class="mut">No documents found</li>'};
+V.documents=()=>page('Documents','Your uploads and every letter issued to you.',`<div class="f" style="max-width:420px"><label for="qd">Search documents</label><input id="qd" type="search" value="${esc(qd)}"></div><ul class="rows" id="docs">${docRows()}</ul>`);
+V.messages=()=>page('Messages','Write to your guide or the Academic section.',`<div class="tabs">${[['guide',S.st.registration.s==='done'?S.f.guide.split(',')[0]:'Guide'],['office','Academic section']].map(([k,l])=>`<button class="btn alt sm" data-a="chat" data-v="${k}" aria-pressed="${chat===k}">${esc(l)}</button>`).join('')}</div><ul class="msgs">${S.msg[chat].map(m=>`<li class="${m.me?'me':''}">${esc(m.t)}<small>${fmt(m.d)}</small></li>`).join('')||'<li>No messages yet</li>'}</ul><form class="stk" data-form="msg" novalidate>${field(['mtext','Your message','area'])}<div><button class="btn">Send</button></div></form>`);
+function events(){const e=[];ST.forEach(s=>{if(S.st[s.id].s!=='done')e.push({d:S.due[s.id],t:s.name+' due',to:s.id})});S.rep.forEach(r=>{if(r.s!=='done')e.push({d:r.due,t:'Progress report '+r.n+' due',to:'reports'})});S.meet.forEach(m=>{if(m.s!=='Held')e.push({d:m.d,t:'Guide meeting, '+m.t,to:'meetings'})});if(S.vivaDate&&S.st.viva.s!=='done')e.push({d:S.vivaDate,t:'Viva, 11:00',to:'viva'});return e.sort((a,b)=>a.d<b.d?-1:1)}
+V.calendar=()=>{const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+cal);const y=b.getFullYear(),m=b.getMonth(),off=(b.getDay()+6)%7,len=new Date(y,m+1,0).getDate(),ev=events(),pre=y+'-'+p2(m+1);
+ return page('Calendar','Due dates, meetings and your viva in one place.',`<div class="cols"><section class="stk"><div class="hd" style="justify-content:space-between"><button class="btn alt sm" data-a="cal" data-v="-1">Previous</button><h2>${b.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</h2><button class="btn alt sm" data-a="cal" data-v="1">Next</button></div><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="h">${d}</div>`).join('')}${off?`<div style="grid-column:span ${off};background:none"></div>`:''}${Array.from({length:len},(_,i)=>{const k=pre+'-'+p2(i+1),h=ev.filter(e=>e.d===k);return`<div class="${h.length?'ev':''} ${k===day(0)?'today':''}" title="${esc(h.map(e=>e.t).join(', '))}">${i+1}</div>`}).join('')}</div><ul class="rows">${ev.filter(e=>e.d.startsWith(pre)).map(e=>`<li><div><b>${fmt(e.d)}</b> ${esc(e.t)}</div></li>`).join('')||'<li class="mut">Nothing this month</li>'}</ul></section><section class="stk"><h2>Coming up</h2><ul class="rows">${ev.slice(0,8).map(e=>`<li><div><a href="#${e.to}">${esc(e.t)}</a><br><span class="mut sm">${fmt(e.d)}</span></div></li>`).join('')||'<li class="mut">Nothing is due</li>'}</ul></section></div>`)};
+V.profile=()=>page('My profile','Your details as the Academic section sees them.',`<div class="cols"><form class="stk" data-form="prof" novalidate><h2>Contact details</h2><div class="f"><label for="pname">Name</label><input id="pname" value="${esc(S.name)}"></div><div class="f"><label for="pphone">Phone</label><input id="pphone" type="tel" value="${esc(S.phone)}"></div><div class="f"><label for="pmail">Email</label><input id="pmail" type="email" value="${esc(S.mail)}"></div><div><button class="btn">Save changes</button></div></form><section class="stk lg"><div class="stk"><h2>Course</h2>${S.f.course?summary(ST[0].f.slice(0,4)):'<p class="mut">Filled in when you register your thesis.</p>'}</div><div class="rev"><h3>Demo data</h3><p class="sm">Show the flow from step 1, or go back to the half-finished sample. This replaces what you entered.</p><div class="acts"><button class="btn sm" data-a="fresh">Start from step 1</button><button class="btn alt sm" data-a="mid">Load half-finished sample</button></div></div></section></div>`);
+
+/* ---------- Shell ---------- */
+const TOOLS=[['meetings','Guide meetings'],['reports','Progress reports'],['documents','Documents'],['messages','Messages'],['calendar','Calendar'],['profile','My profile']];
+const cur=()=>{const h=location.hash.slice(1);return V[h]||by(h)?h:'dashboard'};
+function draw(move){$('login').hidden=S.in;$('app').hidden=!S.in;if(!S.in)return;const c=cur(),A=(id,l,n='')=>`<a href="#${id}"${c===id?' aria-current="page"':''}>${n}${esc(l)}</a>`,sd=$('side'),sc=sd.scrollTop;
+ sd.innerHTML=`<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#00636a"/><path fill="#fff" d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z"/></svg><span>City Teaching Hospital</span></div>${A('dashboard','Dashboard')}<h3>Thesis steps</h3>${ST.map((s,i)=>{const x=S.st[s.id].s;return A(s.id,s.name,`<span class="n ${x==='done'?'done':x==='locked'?'locked':'now'}">${x==='done'?'✓':i+1}</span>`)}).join('')}<h3>Tools</h3>${TOOLS.map(t=>A(...t)).join('')}`;sd.scrollTop=sc;
+ $('bell').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14l-2-3V10a5 5 0 0 0-10 0v4zM10 20h4"/></svg>${S.unread?`<b>${S.unread}</b>`:''}`;$('bell').setAttribute('aria-label',S.unread+' new notifications');
+ $('who').innerHTML=`<b>${esc(S.name)}</b><br><span class="mut sm">Student</span>`;
+ $('view').innerHTML=V[c]?V[c]():stage(by(c));if(move){scrollTo(0,0);$('view').focus({preventScroll:true})}save()}
+const go=h=>{if(location.hash==='#'+h)draw(1);else location.hash=h};
+const bad=()=>{draw();const k=Object.keys(errs)[0];$(k)?.focus();toast('Some details are missing')};
+const show=h=>{$('dlg').innerHTML=h+'<div style="margin-top:18px"><button class="btn" data-a="close">Close</button></div>';if(!$('dlg').open)$('dlg').showModal()};
+
+/* ---------- Actions ---------- */
+function decide(v,ok){const[k,i]=v.split(':');
+ if(k==='rep'){const r=S.rep[i-1];r.s=ok?'done':'draft';r.note=ok?'':'Add the number of follow-ups completed.';push(`Progress report ${r.n} ${ok?'approved':'returned with a comment'}`,'reports');if(ok)['rdone','rprob','rplan'].forEach(x=>delete S.f[x])}
+ else if(k==='writing'){const c=S.ch[i];c.s=ok?'done':'revise';c.note=ok?'':'Tighten this chapter and check the citations.';push(`${CH[i]} ${ok?'approved':'returned with a comment'}`,'writing');if(S.ch.every(c=>c.s==='done')){S.st.writing={s:'done',d:day(0),note:''};push('All chapters approved','writing')}}
+ else{const s=by(k);S.st[k]={s:ok?'done':'revise',d:day(0),note:ok?'':REV[k]};if(k==='plagiarism')S.score=ok?8:17;if(k==='viva'&&!ok)S.vivaDate=day(35);push(ok?`${s.name} approved`:`${s.name}: changes needed`,k)}
+ unlock();draw();toast(ok?'Approved':'Sent back to the student')}
+const upCh=(i,n)=>{const c=S.ch[i];c.v++;c.n=n;c.d=day(0);c.s='review';S.log.unshift({t:CH[i]+' uploaded',d:day(0)});draw();toast('Sent to your guide')};
+const ACT={yes:v=>decide(v,true),no:v=>decide(v,false),close:()=>$('dlg').close(),draft(){save();toast('Draft saved on this device')},
+ chat(v){chat=v;draw()},cal(v){cal+=+v;draw()},mok(v){S.meet[v].s='Confirmed';push('Meeting with your guide confirmed','meetings');draw()},mheld(v){S.meet[v].s='Held';draw()},
+ delcase(v){S.cases=S.cases.filter(c=>c.id!==v);draw();toast(v+' removed')},fillcases(){while(S.cases.length<target())S.cases.push({id:nextId(),d:day(0),w:'ICU'});draw()},
+ senddata(){S.st.data={s:'review',d:day(0),note:''};draw(1)},chdemo:v=>upCh(v,`chapter-${+v+1}-v${S.ch[v].v+1}.docx`),
+ doc(v){const d=docs()[v];show(`<h2>${esc(d.t)}</h2><p class="mut" style="margin:6px 0 16px">${esc(d.s)}, ${fmt(d.d)}</p>${d.b?`<div class="info stk"><p>To: ${esc(S.name)}</p><p>Subject: ${esc(S.f.title)}</p><p>${esc(d.b)}</p><p class="sm">Sample letter, not valid</p></div>`:`<p>${esc(d.n)}</p><p class="mut sm">The prototype keeps the file name only, so there is no preview.</p>`}`)},
+ fresh(){S=fresh();S.in=true;errs={};go('dashboard');draw(1);toast('Started from step 1')},mid(){S=mid();S.in=true;errs={};go('dashboard');draw(1);toast('Sample loaded')}};
+const FORM={
+ case(){if(!check([['cdate','','date'],['cward','','select'],['ccons','','check']]))return bad();if(S.f.cdate>day(0)){errs={cdate:'The date cannot be in the future'};return bad()}const id=nextId();S.cases.push({id,d:S.f.cdate,w:S.f.cward});delete S.f.ccons;draw();toast(id+' added')},
+ meet(){if(!check(MF))return bad();if(S.f.mdate<day(0)){errs={mdate:'Choose today or a later date'};return bad()}S.meet.push({d:S.f.mdate,t:S.f.mtime,m:S.f.mmode,a:S.f.magenda,s:'Requested'});MF.forEach(f=>delete S.f[f[0]]);draw();toast('Request sent')},
+ rep(){if(!check(RF))return bad();const r=S.rep.find(r=>r.s!=='done');r.s='review';r.t=S.f.rdone;draw(1);toast('Report submitted')},
+ msg(){if(!check([['mtext','','area']]))return bad();S.msg[chat].push({t:S.f.mtext.trim(),d:day(0),me:1});delete S.f.mtext;draw();$('mtext').focus()},
+ prof(){const n=$('pname').value.trim();if(!n)return toast('Enter your name');S.name=n;S.phone=$('pphone').value;S.mail=$('pmail').value;draw();toast('Profile saved')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)return ACT[b.dataset.a](b.dataset.v);if(e.target.closest('dialog a'))$('dlg').close();if(!e.target.closest('#menu')&&(!e.target.closest('#side')||e.target.closest('#side a')))$('side').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('side').classList.remove('on')});
+document.addEventListener('submit',e=>{const k=e.target.dataset.form;if(!k)return;e.preventDefault();errs={};if(FORM[k])return FORM[k]();const s=by(k);if(!check(s.f))return bad();if(k==='ethics'&&S.f.trial==='Yes'&&!S.f.ctri){errs={ctri:'Enter the number for a clinical trial'};return bad()}if(k==='registration'&&S.f.guide===S.f.coguide){errs={coguide:'Choose someone other than your guide'};return bad()}S.st[k]={s:'review',d:day(0),note:''};if(k==='plagiarism')S.score=null;S.log.unshift({t:s.name+' submitted',d:day(0)});draw(1);toast('Submitted to the '+s.by)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='qd'){qd=t.value;$('docs').innerHTML=docRows()}else if(t.dataset.k){S.f[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target,f=t.files?.[0];if(!f)return;if(t.dataset.ch)return upCh(t.dataset.ch,f.name);if(t.dataset.file){S.files[t.dataset.file]={n:f.name,s:f.size>1e6?(f.size/1e6).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1e3))+' KB',d:day(0)};delete errs[t.dataset.file];const id=t.id;draw();$(id)?.focus()}});
+addEventListener('hashchange',()=>{errs={};draw(1)});
+$('menu').onclick=()=>{$('side').classList.add('on');$('side').querySelector('a').focus()};
+$('bell').onclick=()=>{show(`<h2>Notifications</h2><ul class="rows" style="margin-top:12px">${S.note.slice(0,12).map(n=>`<li><div><a href="#${n.to}">${esc(n.t)}</a><br><span class="mut sm">${fmt(n.d)}</span></div></li>`).join('')}</ul>`);S.unread=0;draw()};
+$('out').onclick=()=>{S.in=false;save();$('password').value='';draw();$('email').focus()};
+$('show').onclick=()=>{const p=$('password'),h=p.type==='password';p.type=h?'text':'password';$('show').textContent=h?'Hide':'Show'};
+$('fill').onclick=()=>{$('email').value='student@hospital.example';$('password').value='thesis123';$('e-email').textContent=$('e-pass').textContent=''};
+$('forgot').onclick=()=>$('fmsg').textContent='In the real system a reset link goes to your email. For this prototype, use the demo login.';
+$('lf').onsubmit=e=>{e.preventDefault();const m=$('email').value.trim().toLowerCase(),p=$('password').value;$('e-email').textContent=/^\S+@\S+\.\S+$/.test(m)?'':'Enter a valid email';$('e-pass').textContent=p?'':'Enter your password';if($('e-email').textContent||!p)return;if(m!=='student@hospital.example'||p!=='thesis123'){$('e-pass').textContent='Email or password is wrong. Use the demo login below.';return}S.in=true;$('password').value='';draw(1)};
+const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}S=o&&o.st?o:mid();draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
