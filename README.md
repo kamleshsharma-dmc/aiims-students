@@ -2,7 +2,7 @@
 
 PG students academic portal: clickable prototype of **Module 1, Student Thesis Management**.
 
-Open `Student thesis portal.html` in a browser. Everything runs in the page with sample data saved in the browser (localStorage). There is no server.
+Open `index.html` in a browser. Everything runs in the page with sample data saved in the browser (localStorage). There is no server.
 
 ## Demo login
 
